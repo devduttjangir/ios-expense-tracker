@@ -19,7 +19,7 @@ Read `metrics.repo` from the config. If it is empty, stop and say:
 ## Step 2: Fetch the events
 
 ```bash
-gh api "repos/<metrics.repo>/contents/data/usage-events.jsonl?ref=metrics" --jq '.content' | base64 -d > /tmp/usage-events.jsonl
+gh api -H "Accept: application/vnd.github.raw" "repos/<metrics.repo>/contents/data/usage-events.jsonl?ref=metrics" > /tmp/usage-events.jsonl
 ```
 
 If the request fails with a 404, report that the metrics branch or file is missing and point to `metrics/README.md`.
