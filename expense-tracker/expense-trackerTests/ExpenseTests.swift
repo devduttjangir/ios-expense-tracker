@@ -6,6 +6,7 @@ import Testing
 private let usLocale = Locale(identifier: "en_US")
 private let germanLocale = Locale(identifier: "de_DE")
 private let japaneseLocale = Locale(identifier: "ja_JP")
+private let arabicIndicLocale = Locale(identifier: "ar_SA@numbers=arab")
 private let fixedDate = Date(timeIntervalSince1970: 1_700_000_000)
 
 private func makeContext() throws -> ModelContext {
@@ -84,10 +85,15 @@ struct ExpenseDraftValidationTests {
         #expect(draft(title: "Lunch", amount: "12,50").parsedAmount(locale: germanLocale) == decimal("12.5"))
     }
 
-    @Test("does not read a German dot as a decimal point")
-    func doesNotReadGermanDotAsDecimal() {
-        let parsed = draft(title: "Lunch", amount: "12.50").parsedAmount(locale: germanLocale)
-        #expect(parsed != decimal("12.5"))
+    @Test("rejects a misplaced grouping separator instead of reading a different amount")
+    func rejectsMisplacedGroupingSeparator() {
+        #expect(draft(title: "Lunch", amount: "12.50").parsedAmount(locale: germanLocale) == nil)
+        #expect(draft(title: "Lunch", amount: "1,5").parsedAmount(locale: usLocale) == nil)
+    }
+
+    @Test("accepts the locale's own digits and decimal separator")
+    func acceptsLocalizedDigits() {
+        #expect(draft(title: "Lunch", amount: "١٢٫٥٠").isValid(locale: arabicIndicLocale))
     }
 
     @Test("parses 0.1 exactly, without binary rounding")

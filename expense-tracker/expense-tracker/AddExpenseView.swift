@@ -7,6 +7,7 @@ struct AddExpenseView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var draft = ExpenseDraft()
     @State private var saveFailed = false
+    @State private var isSaving = false
 
     private static let logger = Logger(subsystem: "expense-tracker", category: "AddExpense")
 
@@ -31,14 +32,16 @@ struct AddExpenseView: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Save", action: save)
-                        .disabled(!draft.isValid())
+                        .disabled(!draft.isValid() || isSaving)
                 }
             }
         }
     }
 
     private func save() {
-        guard let expense = draft.makeExpense() else { return }
+        // A fast double tap must not insert the same expense twice while the sheet is still dismissing.
+        guard !isSaving, let expense = draft.makeExpense() else { return }
+        isSaving = true
         modelContext.insert(expense)
         do {
             try modelContext.save()
@@ -46,6 +49,7 @@ struct AddExpenseView: View {
         } catch {
             Self.logger.error("AddExpense save failed: \(error.localizedDescription, privacy: .public)")
             modelContext.delete(expense)
+            isSaving = false
             saveFailed = true
         }
     }

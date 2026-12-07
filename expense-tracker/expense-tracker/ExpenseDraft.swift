@@ -17,9 +17,13 @@ struct ExpenseDraft {
         formatter.numberStyle = .decimal
         formatter.generatesDecimalNumbers = true
         formatter.isLenient = false
-        // NumberFormatter accepts scientific notation ("1e5" reads as 100000), so only digits, the locale's
-        // decimal and grouping separators, and a minus sign are allowed through.
-        let allowed = Set(formatter.decimalSeparator + formatter.groupingSeparator + "-0123456789")
+        // NumberFormatter accepts scientific notation ("1e5" reads as 100000), so only digits (ASCII and the
+        // locale's own), the locale's decimal and grouping separators, and minus signs are allowed through.
+        let localizedDigits = (0...9).compactMap { formatter.string(from: NSNumber(value: $0)) }.joined()
+        let allowed = Set(
+            formatter.decimalSeparator + formatter.groupingSeparator + formatter.minusSign
+                + "-0123456789" + localizedDigits
+        )
         guard text.allSatisfy({ allowed.contains($0) }) else { return nil }
         return formatter.number(from: text)?.decimalValue
     }
