@@ -49,7 +49,7 @@
     "rubric": "rules/review-rubric.md"
   },
   "metrics": {
-    "repo": "devduttjangir/agent-toolkit-metrics",
+    "repo": "3PillarGlobalInternal/agent-toolkit",
     "_repoNote": "owner/repo of the central metrics repository (see metrics/README.md). Empty means usage tracking is off. The AGENT_TOOLKIT_METRICS_REPO environment variable overrides this."
   }
 }
