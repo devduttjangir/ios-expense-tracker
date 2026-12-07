@@ -1,0 +1,26 @@
+{
+  "toolkit": "agent-toolkit",
+  "version": "0.2.0",
+  "domains": [
+    "common"
+  ],
+  "installedAt": "2026-12-07T07:27:00.750Z",
+  "files": [
+    "agents/code-reviewer.md",
+    "agents/story-analyst.md",
+    "agents/test-writer.md",
+    "commands/develop-story.md",
+    "commands/open-pr.md",
+    "commands/resolve-review-comments.md",
+    "commands/review-code.md",
+    "commands/review-pr.md",
+    "commands/usage-summary.md",
+    "commands/write-tests.md",
+    "hooks/secret-guard",
+    "hooks/usage-tracker",
+    "rules/review-rubric.md",
+    "rules/testing-standards.md",
+    "rules/workflow.md",
+    "skills/secret-review"
+  ]
+}

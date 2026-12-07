@@ -1,0 +1,55 @@
+{
+  "_comment": "Copy to .claude/toolkit.config.json (the installer does this) and fill in. Empty strings are validation errors. Every command reads this file first.",
+  "project": {
+    "name": "ios-expense-tracker",
+    "primaryLanguage": "swift",
+    "description": "Local-first personal expense tracker in SwiftUI"
+  },
+  "tracker": {
+    "provider": "none",
+    "_providerOptions": "none | jira | github | linear | azure-devops | other",
+    "storyKeyPattern": "[A-Z][A-Z0-9]+-\\d+",
+    "mcpServer": "",
+    "_mcpServerNote": "Name of the MCP server that reads stories. Leave empty to paste story text by hand."
+  },
+  "vcs": {
+    "provider": "github",
+    "_providerOptions": "github | gitlab | bitbucket | azure-devops",
+    "baseBranch": "main",
+    "branchTemplate": "feature/{key}-{slug}",
+    "commitStyle": "conventional",
+    "_commitStyleOptions": "conventional | ticket-prefix | free",
+    "coAuthorTrailer": false,
+    "_coAuthorTrailerNote": "When true, commands add the trailer the team's policy requires. Default false."
+  },
+  "commands": {
+    "install": "",
+    "build": "xcodebuild -project expense-tracker/expense-tracker.xcodeproj -scheme expense-tracker -destination 'generic/platform=iOS Simulator' build",
+    "test": "xcodebuild -project expense-tracker/expense-tracker.xcodeproj -scheme expense-tracker -destination 'platform=iOS Simulator,name=iPhone 17 Pro' test",
+    "testChanged": "",
+    "lint": "",
+    "format": "",
+    "_note": "Leave empty to let commands detect them from package.json / Makefile / pyproject.toml, then confirm with the user."
+  },
+  "paths": {
+    "sourceDirs": [
+      "expense-tracker/expense-tracker"
+    ],
+    "testDirs": [
+      "expense-tracker/expense-trackerTests"
+    ],
+    "storyDocsDir": "docs/stories",
+    "reviewDocsDir": "docs/reviews"
+  },
+  "review": {
+    "blockingSeverities": [
+      "critical",
+      "high"
+    ],
+    "rubric": "rules/review-rubric.md"
+  },
+  "metrics": {
+    "repo": "",
+    "_repoNote": "owner/repo of the central metrics repository (see metrics/README.md). Empty means usage tracking is off. The AGENT_TOOLKIT_METRICS_REPO environment variable overrides this."
+  }
+}
